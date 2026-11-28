@@ -10,7 +10,7 @@ An AI-assisted accounts payable and client billing engine that separates **LLM s
    - Queries SQLite Purchase Orders (`purchase_orders` and `rate_card_items`) to retrieve locked unit prices, maximum approved quantities, and tax-exempt flags.
 3. **Deterministic Math & PDF Engine (`src/auditor.py`):**
    - Performs 100% of line-item multiplication checks, rate-card comparisons, tax-exemption checks, and ReportLab PDF rendering in Python—eliminating AI math hallucinations.
-4. **FastAPI Service (`api.py` on Port `8002`):**
+4. **FastAPI REST Endpoints (`api.py`):**
    - `GET /api/purchase-orders` — Lists active Purchase Orders and contracted SKU rate cards.
    - `POST /api/audit-invoice` — Audits an uploaded invoice PDF or raw invoice text against a Purchase Order.
    - `POST /api/generate-invoice` — Converts raw work notes into a verified JSON invoice and base64-encoded PDF.
@@ -21,4 +21,4 @@ An AI-assisted accounts payable and client billing engine that separates **LLM s
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-uvicorn api:app --reload --port 8002
+uvicorn api:app --reload
